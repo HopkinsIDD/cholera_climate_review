@@ -2,14 +2,6 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-# Instructions
-
-- DO NOT TAKE INITIATIVES.
-- Only perform the exact actions explicitly requested by the user.
-- Do not make changes, edits, or updates unless directly asked.
-- __THE PROTECTED FOLDER `~/secure/` IS GATED__: every read there asks the user first, and only the `data-guardian` agent reads it, returning structure and summaries, never raw records. Never copy, link or route around the gate.
-- New decisions and dated change history go to the knowledge vault (a `decision` note or a `record`), never into this file.
-
 ## Project Overview
 
 VIMC (Vaccine Impact Modelling Consortium) **WP3 deliverable 1**: a systematic review and Bayesian meta-analysis of the association between weather / climate exposures and cholera, led by Qulu Zheng (manuscript "Zheng et al. 2025, cholera weather systematic review"). It is the literature counterpart of the modelling repo `../cholera_climate_outbreaks_africa` (vault [[cholera-climate-outbreaks-africa]]), which covers WP3 deliverable 3.
@@ -85,4 +77,4 @@ File names for Stan artefacts come from `utils.R::make_stan_data_filename()` / `
 
 ## Session Management (Knowledge Vault)
 
-Project index note: [[cholera-climate-review]] in the knowledge vault at `../claude_code_vault` (absolute path `/home/perez/projects/claude_code_vault`). See `claude_code_vault/CLAUDE.md` for `/save` and `/resume`, and the note-type taxonomy ([[workflow/note-type-taxonomy]]).
+Vault: `~/projects/claude_code_vault`; project index [[cholera-climate-review]]. Start a session with `/pickup` (state note, open plans, other sessions, runs in flight) and end it with `/save` (session log, state note, commit). Both are user-level skills; the rules shared by all projects are in the user-level CLAUDE.md.
