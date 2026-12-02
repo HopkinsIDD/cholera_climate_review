@@ -30,6 +30,7 @@ Scripts in `Analysis/`, run from the repo root (paths are relative to it or buil
 | `02_prepare_meta_analysis.R` | build Stan data for one (effect, exposure, outcome, stratum) → `generated_data/stan_data_*.rds`. |
 | `03_run_meta_analysis.R` | fit with cmdstanr (4 chains, 250 warm-up + 500 sampling) and run generated quantities → `stan_fit_*.rds`, `stan_genquant_*.rds`. |
 | `04_make_figures.R` | manuscript figures and tables (direction-of-effect `gt` tables, effect-size and post-stratified plots, maps) → `figures/`. |
+| `05_lag_analysis.R` | direction of the association by exposure-outcome lag: descriptive part, and a meta-regression on lag class with `stan/direction_meta_analysis_lag.stan` (`-m FALSE` for the descriptive part only); report `notebooks/lag_analysis_report.Rmd`. Vault: `cholera-review-lag-class-fix-and-lag-analysis`. |
 | `submit_models.sh` | loops 02 → 03 over effects × exposures × outcomes × 10 strata (all; continent Asia/Africa/Other; climatic zone arid/temperate/tropical; % years with cholera <50 / 50–95 / >95). |
 
 CLI options of 02/03 (`optparse`): `-e` effect, `-c` exposure class, `-o` outcome class, `-s` stratification column (`none`, `continent`, `new_climatic_zone`, `pct_years_cholera_cat`), `-l` level, `-r` redo.
@@ -77,4 +78,4 @@ File names for Stan artefacts come from `utils.R::make_stan_data_filename()` / `
 
 ## Session Management (Knowledge Vault)
 
-Vault: `~/projects/claude_code_vault`; project index [[cholera-climate-review]]. Start a session with `/pickup` (state note, open plans, other sessions, runs in flight) and end it with `/save` (session log, state note, commit). Both are user-level skills; the rules shared by all projects are in the user-level CLAUDE.md.
+Vault: `~/projects/claude_code_vault`; project index [[cholera-climate-review]]. Start with `/pickup`, end with `/save`.
