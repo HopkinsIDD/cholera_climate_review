@@ -76,6 +76,25 @@ File names for Stan artefacts come from `utils.R::make_stan_data_filename()` / `
 
 `tidyverse`, `cmdstanr`, `optparse`, `here`, `furrr`, `sf`, `terra`, `stringdist`, `gt`, `patchwork`, `cowplot`, `RColorBrewer`, `rmarkdown`.
 
+## Tests
+
+Fast test runner (seconds, no data, no Stan compile or fit): `Rscript tests/run_all.R`, from the repo root. It runs `tests/testthat/` (testthat edition 3) against `Analysis/utils.R` and prints `FAIL n, PASS m, SKIP k`; exit status 1 when a test fails. Tests that need a fit are not in it.
+
+## Cluster
+
+The pipeline has no SLURM submitter: `submit_models.sh` runs 02 → 03 serially with `Rscript`. Fits run on the cluster (Yggdrasil), not locally. Status and watch scripts, copied from the outbreaks repo with only the "Repo settings" block changed (`NAME_RULE=token`, `WORKDIR_RE='/cholera_climate_review'`, `FOLLOW_IDS=0`):
+
+- `Analysis/bash/run_status.sh <batch>` — reads `sacct` / `squeue` over ssh, never submits; a job belongs to `<batch>` when `<batch>` is a whole `_`-separated token of its `--job-name` and it ran from a `cholera_climate_review` checkout. Exit codes 0 running, 10 done, 20 failed, 30 none found. Without a batch: this repo's pending and running jobs.
+- `Analysis/bash/watch_run.sh <batch> [minutes]` — polls `run_status.sh` (at least every 15 min) and logs to `~/.local/state/run_watch.log` plus a desktop notification when the batch is done or fails.
+
+So any cluster job of this repo must carry the batch name as a token of its `--job-name` (e.g. `rev1_precipitation_incidence_all`).
+
+## Context Navigation (Graphify)
+
+__DO NOT__ read files at first pass when answering a question. Follow instructions in [[project-level-graphify-instructions]].
+
+**Scope** — no graphify graph has been built for this repo yet (no `graphify-out/`); build one with `/graphify`.
+
 ## Session Management (Knowledge Vault)
 
-Vault: `~/projects/claude_code_vault`; project index [[cholera-climate-review]]. Start with `/pickup`, end with `/save`.
+Vault: `~/projects/claude_code_vault`; project index [[cholera-climate-review]]. Start with `/pickup`, end with `/save`. Numbers the review reports, each with its source: [[cholera-review-results-ledger]] (add a row when a number enters the manuscript or a co-author message).
